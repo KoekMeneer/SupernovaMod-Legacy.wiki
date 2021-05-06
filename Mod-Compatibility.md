@@ -63,14 +63,13 @@ namespace YourMod.Your.Ring.Directory
 		}
 
 		/// [Optional] = true
-		public override bool RingCanActivate()
+		public override bool RingCanActivate(Player player)
 		{
 			// Here you can do checks for if the ring can be used
 			// DEFAULT = true
 
 			// For example lets say we can only use the ring when on fire
-			// Note: Main.player[0] doesn't have to be the curent player
-			return Main.player[0].HasBuff(Terraria.ID.BuffID.OnFire);
+			return player.HasBuff(Terraria.ID.BuffID.OnFire);
 		}
 
 		/// [Optional] = true
