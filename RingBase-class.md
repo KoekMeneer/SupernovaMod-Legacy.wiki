@@ -37,7 +37,7 @@ public override void OnRingActivate(Player player)
 }
 
 // [IN class SupernovaPlayer.PostUpdateEquips()]
-if (ring != null && ring.RingCanActivate() && !player.HasBuff(mod.BuffType("RingCooldown")) && Supernova.ringAbilityButton.JustPressed)
+if (ring != null && ring.RingCanActivate(player) && !player.HasBuff(mod.BuffType("RingCooldown")) && Supernova.ringAbilityButton.JustPressed)
 {
 	// Call on ring activate event
 	ring?.OnRingActivate(player);
@@ -62,14 +62,14 @@ if (player.HasBuff(mod.BuffType("RingCooldown")) && player.buffTime[player.FindB
 #### RingBase.RingCanActivate
 ```cs
 // [IN class MyRing : RingBase]
-public override bool RingCanActivate()
+public override bool RingCanActivate(Player player)
 {
 	// Here you can do checks for if the ring can be used
 	// DEFAULT = true
 }
 
 // [IN class SupernovaPlayer.PostUpdateEquips()]
-if (ring != null && ring.RingCanActivate() 
+if (ring != null && ring.RingCanActivate(player) 
 	&& !player.HasBuff(mod.BuffType("RingCooldown")) 
 	&& Supernova.ringAbilityButton.JustPressed)
 ```
