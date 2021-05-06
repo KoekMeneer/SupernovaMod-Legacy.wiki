@@ -49,7 +49,7 @@ if (ring != null && ring.RingCanActivate() && !player.HasBuff(mod.BuffType("Ring
 // [IN class MyRing : RingBase]
 public override void OnRingCooldown(int curentCooldown, Player player)
 {
-		// Runs every milliseconds when the ring is in the ring slot and cooling down
+	// Runs every milliseconds when the ring is in the ring slot and cooling down
 }
 
 // [IN class SupernovaPlayer.PostUpdateEquips()]
