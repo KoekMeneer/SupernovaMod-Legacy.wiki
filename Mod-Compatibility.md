@@ -19,7 +19,7 @@ Note: Make sure the Supernova Mod is downloaded
 
 #### Creating a Ring
 In the Supernova Mod we use an abstract class to make a ring.
-For more information on the abstract class go [here.]()
+For more information on the abstract class go [here.](https://github.com/RickLugtigheid/SupernovaMod/wiki/RingBase-class)
 
 Now to create a ring we create an new class like how we create an new mod item but instead of extending `ModItem` we extend `RingBase`.
 Exmaple: 
