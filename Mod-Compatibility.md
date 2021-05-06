@@ -17,6 +17,8 @@ modReferences = Supernova
 ```
 Note: Make sure the Supernova Mod is downloaded
 
+<br>
+
 #### Creating a Ring
 In the Supernova Mod we use an abstract class to make a ring.
 For more information on the abstract class go [here.](https://github.com/RickLugtigheid/SupernovaMod/wiki/RingBase-class)
