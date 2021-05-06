@@ -2,7 +2,7 @@
 In the Supernova Mod we have an custom item type called a ring.
 A mod can make its own rings using [**Weak**](https://github.com/tModLoader/tModLoader/wiki/Expert-Cross-Mod-Content#weak-references-aka-weakreferences-expert) or [**Strong**](https://github.com/tModLoader/tModLoader/wiki/Expert-Cross-Mod-Content#strong-references-aka-modreferences-expert) References.
 
-#### Setup
+### Setup
 To reference the Supernova Mod we must first edit the [build.txt](https://github.com/tModLoader/tModLoader/wiki/build.txt) file.
 
 ##### For Weak reference
@@ -19,7 +19,7 @@ Note: Make sure the Supernova Mod is downloaded
 
 <br>
 
-#### Creating a Ring
+### Creating a Ring
 In the Supernova Mod we use an abstract class to make a ring.
 For more information on the abstract class go [here.](https://github.com/RickLugtigheid/SupernovaMod/wiki/RingBase-class)
 
