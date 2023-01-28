@@ -1,3 +1,5 @@
+#### Note: this wiki was made pre tModloader 1.4
+
 ## Custom Rings
 In the Supernova Mod we have an custom item type called a ring.
 A mod can make its own rings using [**Weak**](https://github.com/tModLoader/tModLoader/wiki/Expert-Cross-Mod-Content#weak-references-aka-weakreferences-expert) or [**Strong**](https://github.com/tModLoader/tModLoader/wiki/Expert-Cross-Mod-Content#strong-references-aka-modreferences-expert) References.
