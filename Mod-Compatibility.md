@@ -1,17 +1,21 @@
-#### Note: this wiki was made pre tModloader 1.4
+# Mod Calls
+For mod call documentation check the [wiki mod call page](https://supernovamod.fandom.com/wiki/Mod_Calls).
+___
 
-## Custom Rings
-In the Supernova Mod we have an custom item type called a ring.
-A mod can make its own rings using [**Weak**](https://github.com/tModLoader/tModLoader/wiki/Expert-Cross-Mod-Content#weak-references-aka-weakreferences-expert) or [**Strong**](https://github.com/tModLoader/tModLoader/wiki/Expert-Cross-Mod-Content#strong-references-aka-modreferences-expert) References.
+# Custom Rings
+In the Supernova Mod we have an custom item type called a Ring, this documentation will show you how to make your own custom Ring.
 
-### Setup
+## Before we start
+Before we start we need to add a reference to the Supernov Mod so we can use the SupernovaRingItem class.
+We can choose a [**Weak**](https://github.com/tModLoader/tModLoader/wiki/Expert-Cross-Mod-Content#weak-references-aka-weakreferences-expert) or [**Strong**](https://github.com/tModLoader/tModLoader/wiki/Expert-Cross-Mod-Content#strong-references-aka-modreferences-expert) Reference.
+
 To reference the Supernova Mod we must first edit the [build.txt](https://github.com/tModLoader/tModLoader/wiki/build.txt) file.
 
 ##### For Weak reference
 ```txt
-weakReferences = Supernova@0.1.5
+weakReferences = Supernova@0.1.9
 ```
-Note: After the @ is the minimal version. Make sure this is 0.1.5 or above for the best experience.
+**Note:** After the @ is the minimal version. Make sure this is 0.1.5 or above for the best experience.
 
 ##### For Strong reference
 ```txt
@@ -19,68 +23,49 @@ modReferences = Supernova
 ```
 Note: Make sure the Supernova Mod is downloaded
 
-<br>
-
-### Creating a Ring
-In the Supernova Mod we use an abstract class to make a ring.
-For more information on the abstract class go [here.](https://github.com/RickLugtigheid/SupernovaMod/wiki/RingBase-class)
-
-Now to create a ring we create an new class like how we create an new mod item but instead of extending `ModItem` we extend `RingBase`.
-Exmaple: 
+## Example
 ```cs
 using Terraria;
-using Supernova; // So we can extend from RingBase
+using SupernovaMod.Content.Items.Rings.BaseRings; // So we can extend from RingBase
 
-namespace YourMod.Your.Ring.Directory
+namespace MyMod
 {
-	public class CustomRing : RingBase
-	{
-		public override void SetStaticDefaults()
-		{
-			// Set the item text defaults
-			// Just like any item
-			DisplayName.SetDefault("Custom Ring");
-			Tooltip.SetDefault($"Does something when the 'Ring Ability button' is pressed. {RingBase.RING_HELP}");
-		}
-		public override void SetDefaults()
-		{
-			// Set the item defaults
-			// Just like any item
-			item.width = 16;
-			item.height = 16;
-			item.maxStack = 1;
-			item.value = Item.buyPrice(0, 5, 0, 0);
-		}
+    public class MyCustomRing : SupernovaRingItem
+    {
+        public override void SetDefaults()
+        {
+            base.SetDefaults(); // Sets the base defaults needed for a Ring item
+            Item.width = 16;
+            Item.height = 16;
+        }
 
-		/// [Optional] = false
-		/// <summary>
-		/// The amount of milliseconds to wait before we can use the ring again
-		/// </summary>
-		public override int cooldown => 1350;
+        // The ring use animation plays for 60 ticks / 1 second
+        public override int MaxAnimationFrames => 60;
 
-		/// [Optional] = false
-		public override void OnRingActivate(Player player)
-		{
-			// Code to run when this ring is in the ring slot and the ability button 'Q' is pressed
-		}
+        // The base cooldown for this ring
+        public override int BaseCooldown => 60 * 60; // 1 minute
 
-		/// [Optional] = true
-		public override bool RingCanActivate(Player player)
-		{
-			// Here you can do checks for if the ring can be used
-			// DEFAULT = true
+        // The handles the ring activation
+        public override void RingActivate(Player player, float ringPowerMulti)
+        {
+            // Do something here (like shoot a projectile or add a buff to the player)
+        }
 
-			// For example lets say we can only use the ring when on fire
-			return player.HasBuff(Terraria.ID.BuffID.OnFire);
-		}
+        // Runs every frame of the ring use animation
+        public override void RingUseAnimation(Player player)
+        {
+            // For example the ProspectorsRing animation:
+            //
+            SoundEngine.PlaySound(SoundID.CoinPickup);
 
-		/// [Optional] = true
-		public override void OnRingCooldown(int curentCooldown, Player player)
-		{
-			// Runs every milliseconds when the ring is in the ring slot and cooling down
-		}
-	}
+            Vector2 dustPos = player.Center + new Vector2(23, 0).RotatedByRandom(MathHelper.ToRadians(360));
+            Vector2 diff = player.Center - dustPos;
+            diff.Normalize();
+
+            Dust.NewDustPerfect(dustPos, DustID.Gold, diff * 2).noGravity = true;
+        }
+    }
 }
 ```
-Note: Dont worry when you have lots of errors.
+**Note:** Dont worry when you have lots of errors.
 This is because syntax is not loaded by your IDE.
