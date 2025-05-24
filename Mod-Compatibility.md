@@ -1,5 +1,5 @@
 # Mod Calls
-For mod call documentation check the [wiki mod call page](https://supernovamod.fandom.com/wiki/Mod_Calls).
+For mod call documentation check the [wiki mod call page](https://terrariamods.wiki.gg/wiki/Supernova_Mod/Mod_Calls).
 ___
 
 # Custom Rings
